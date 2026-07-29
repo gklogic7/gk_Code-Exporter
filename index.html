@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GK Code Exporter</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d0d0d;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .container {
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h2 {
+      color: #38bdf8;
+      margin-bottom: 24px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      border: 1px solid #334155;
+    }
+    .card {
+      margin-bottom: 20px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #334155; }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #141414;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .lang-tag {
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .lang-html { background: #e34c26; color: white; }
+    .lang-css  { background: #264de4; color: white; }
+    .lang-js   { background: #f7df1e; color: #1a1a2e; }
+    .filename-input {
+      background: #0f0f0f;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 13px;
+      width: 160px;
+      outline: none;
+      color: #e2e8f0;
+      font-family: monospace;
+    }
+    .btn {
+      border: none;
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-blue {
+      background: #2563eb;
+      color: white;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    }
+    .btn-blue:hover { background: #1d4ed8; }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      border: none;
+      padding: 16px;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      background: #0f0f0f;
+      color: #a5b4fc;
+      caret-color: #38bdf8;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      background: #0f172a;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: #64748b; color: #e2e8f0; }
+    .btn-zip {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(37,99,235,0.4);
+    }
+    .btn-zip:hover { filter: brightness(1.1); }
+    #status {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #64748b;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>
+      <span style="font-size:28px;">🚀</span> GK Code Exporter <span class="badge">DARK MODE</span>
+    </h2>
+
+    <!-- HTML -->
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="lang-tag lang-html">HTML</span>
+          <input id="htmlName" class="filename-input" value="index.html" />
+        </div>
+        <button class="btn btn-blue" onclick="downloadFile('html')">⬇ Download HTML</button>
+      </div>
+      <textarea id="htmlCode"><html>
+<body>
+Hello
+</body>
+</html></textarea>
+    </div>
+
+    <!-- CSS -->
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="lang-tag lang-css">CSS</span>
+          <input id="cssName" class="filename-input" value="style.css" />
+        </div>
+        <button class="btn btn-blue" onclick="downloadFile('css')">⬇ Download CSS</button>
+      </div>
+      <textarea id="cssCode">body{
+ background:black;
+}</textarea>
+    </div>
+
+    <!-- JS -->
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="lang-tag lang-js">JS</span>
+          <input id="jsName" class="filename-input" value="script.js" />
+        </div>
+        <button class="btn btn-blue" onclick="downloadFile('js')">⬇ Download JS</button>
+      </div>
+      <textarea id="jsCode">console.log("Hello");</textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn-outline" onclick="downloadAll()">📦 Download All (Separate)</button>
+      <button class="btn-zip" onclick="downloadZip()">🗜 Download All as ZIP</button>
+    </div>
+
+    <p id="status"></p>
+  </div>
+
+  <script>
+    function setStatus(msg, color) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.style.color = color || '#64748b';
+      if (msg) setTimeout(() => { el.textContent = ''; }, 3000);
+    }
+
+    function downloadFile(type) {
+      let content, filename, mime;
+      if (type === 'html') {
+        content = document.getElementById('htmlCode').value;
+        filename = document.getElementById('htmlName').value || 'index.html';
+        mime = 'text/html';
+      } else if (type === 'css') {
+        content = document.getElementById('cssCode').value;
+        filename = document.getElementById('cssName').value || 'style.css';
+        mime = 'text/css';
+      } else {
+        content = document.getElementById('jsCode').value;
+        filename = document.getElementById('jsName').value || 'script.js';
+        mime = 'application/javascript';
+      }
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setStatus('✅ ' + filename + ' downloaded!', '#4ade80');
+    }
+
+    function downloadAll() {
+      setStatus('⏳ Downloading all files...', '#fbbf24');
+      ['html','css','js'].forEach((t, i) => {
+        setTimeout(() => downloadFile(t), i * 400);
+      });
+    }
+
+    async function downloadZip() {
+      setStatus('⏳ Creating ZIP archive...', '#fbbf24');
+      try {
+        const zip = new JSZip();
+        const folderName = 'gk-project';
+        const folder = zip.folder(folderName);
+
+        folder.file(
+          (document.getElementById('htmlName').value || 'index.html'),
+          document.getElementById('htmlCode').value
+        );
+        folder.file(
+          (document.getElementById('cssName').value || 'style.css'),
+          document.getElementById('cssCode').value
+        );
+        folder.file(
+          (document.getElementById('jsName').value || 'script.js'),
+          document.getElementById('jsCode').value
+        );
+
+        const blob = await zip.generateAsync({ type: 'blob' });
+        saveAs(blob, folderName + '.zip');
+        setStatus('✅ ZIP downloaded: ' + folderName + '.zip', '#4ade80');
+      } catch (e) {
+        setStatus('❌ Error: ' + e.message, '#f87171');
+      }
+    }
+  </script>
+</body>
+</html>
