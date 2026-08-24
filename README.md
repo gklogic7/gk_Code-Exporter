@@ -8,3 +8,5 @@ Built for developers, students, and indie creators who need a simple and efficie
 Made with ❤️ by gk Studio
 
 https://gk-ce-export.vercel.app/
+
+https://gk-code-exporterv2-4mfuag485-kris-vec.vercel.app/
